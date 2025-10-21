@@ -1,4 +1,5 @@
 <?php
+// database/migrations/2025_01_01_000001_create_lokasi_table.php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -11,8 +12,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-          Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('end_user')->after('password');
+        Schema::create('lokasi', function (Blueprint $table) {
+            $table->id('id_lokasi');
+            $table->string('nama_lokasi', 200);
+            $table->timestamps();
         });
     }
 
@@ -21,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
-        });
+        Schema::dropIfExists('lokasi');
     }
 };
